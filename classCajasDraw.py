@@ -1,3 +1,5 @@
+"""Lógica de estructuras y valores utilizada por Cajas Web."""
+
 # Para hacer copias profundas de una lista
 import copy
 
