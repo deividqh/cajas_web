@@ -1,5 +1,3 @@
-"""Lógica de estructuras y valores utilizada por Cajas Web."""
-
 # Para hacer copias profundas de una lista
 import copy
 
@@ -923,3 +921,4 @@ class PrinteX():
 # ==============================================================================
 # F I N    C L A S S    P R I N T E X 
 # ==============================================================================
+
