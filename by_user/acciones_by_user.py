@@ -20,7 +20,9 @@ _terminal: Any = None
 
 def crear_objeto() -> CajasDraw:
     """Crea el objeto CajasDraw usado durante toda la sesion web."""
-    return CajasDraw(listaEstructura=copy.deepcopy(LISTA_ESTRUCTURA_EJEMPLO))
+    cajas_draw = CajasDraw(listaEstructura=copy.deepcopy(LISTA_ESTRUCTURA_EJEMPLO))
+    cajas_draw.iniValues()  # Inicializa todos los valores a None
+    return cajas_draw
 
 
 def configurar_acciones(objeto: CajasDraw, terminal_web: Any) -> None:
@@ -83,7 +85,15 @@ def _validar_posicion(posicion: list[int]) -> tuple[bool, str]:
 # 1. CONOCER LA ESTRUCTURA
 def ver_estructura_ejemplo() -> None:
     print("\nESTRUCTURA DE EJEMPLO")
+    print("""• La estructura se define por la 'posición' de las claves.
+• la 'c' y la 'f' tienen que tomar un signmificado para tu negocio. (Por ejemplo columna y fila) 
+• Los valores contienen la información asignada durante la sesión.  Ver Valores d.1.\n""")
+
     pprint(_cajas().listaEstructura, width=100, sort_dicts=False)
+
+    print("""\n• Puedes comenzar consultando una clave con b.3 
+ó asignarle un valor con c.1. """)
+    
 
 
 def ver_resumen_estructura() -> None:
@@ -102,7 +112,7 @@ def ver_claves_planas() -> None:
 
 
 def ver_indice_clave_posicion() -> None:
-    print("\nINDICE COMPLETO: CLAVE -> POSICION")
+    print("\nCLAVE -> POSICION")
     for clave, posicion in _cajas().dictEstructura.items():
         print(f"{clave:<6} -> {posicion}")
 

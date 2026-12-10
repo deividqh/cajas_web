@@ -8,7 +8,11 @@ La estructura se lee desde menu.txt y acciones_by_user aporta las funciones.
 """
 
 # 1. Instanciamos la terminal genérica y el objeto de negocio
-terminal = XindeXWebTerminal(title="Cajas Web")
+lista = "[['c:0', 'c:x'], [['f:3', 'f:A'], 'c:4'], ['f:5', 'f:9']]," 
+lista_1 = "['c:1', 'c:6', 'c:M']," 
+lista_2 = "['c:2', 'c:7', 'c:8']]"
+
+terminal = XindeXWebTerminal(title=f"Cajas Web")
 
 
 # 2. El módulo comparte su objeto y la terminal con todas las funciones

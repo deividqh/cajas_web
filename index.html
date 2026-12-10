@@ -25,8 +25,14 @@
                 <span class="stack-tag stack-tag--terminal">Web CLI</span>
             </div>
             <p class="project-summary">
-                Estructuras anidadas de cajas y filas con consultas, actualización de valores y recorridos recursivos.
-                Toda la aplicación se ejecuta con Python directamente en el navegador.
+                Motor en Python para representar, recorrer y manipular estructuras anidadas de cajas y filas
+                mediante claves únicas.
+            </p>
+            <p class="project-description">
+                <strong>Cajas</strong> transforma una lista anidada en un índice de acceso rápido. A partir de una
+                estructura formada por listas y claves como <code>c:0</code> o <code>f:A</code>, la aplicación calcula
+                la posición de cada elemento, permite consultar y actualizar sus valores y muestra los resultados
+                en una interfaz interactiva de terminal.
             </p>
             <nav class="project-links" aria-label="Enlaces del proyecto">
                 <a href="https://github.com/deividqh/Cajas" target="_blank" rel="noopener">Proyecto original Cajas</a>
@@ -114,12 +120,324 @@
             </form>
         </section>
 
-        <aside class="browser-note">
-            <strong>Sesión temporal</strong>
-            <p>
-                Los cambios se conservan mientras esta pestaña permanezca abierta. Al recargar se recupera la estructura inicial.
-            </p>
-        </aside>
+        <article class="readme" aria-labelledby="readme-title">
+            <header class="readme__header">
+                <p class="eyebrow">Documentación del proyecto original</p>
+                <h2 id="readme-title">Cajas</h2>
+                <p>
+                    Motor en Python para representar, recorrer y manipular estructuras anidadas de cajas y filas
+                    mediante claves únicas.
+                </p>
+            </header>
+
+            <section>
+                <h3>Funcionalidades</h3>
+                <ul>
+                    <li>Recorre listas anidadas de cualquier profundidad.</li>
+                    <li>Convierte la estructura en una lista plana de claves.</li>
+                    <li>Relaciona cada clave con su ruta dentro de la estructura.</li>
+                    <li>Consulta valores por clave.</li>
+                    <li>Actualiza valores sin modificar la estructura original.</li>
+                    <li>Valida claves duplicadas y prefijos no permitidos.</li>
+                    <li>Calcula niveles, posiciones y coordenadas de cada elemento.</li>
+                    <li>Presenta los datos en tablas alineadas en la terminal.</li>
+                    <li>Incluye un menú jerárquico para ejecutar las operaciones principales.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h3>Requisitos del proyecto original</h3>
+                <ul>
+                    <li>Python <strong>3.12 o superior</strong>.</li>
+                    <li>Una terminal compatible con Python. La aplicación está orientada principalmente a Windows.</li>
+                </ul>
+                <p>No es necesario instalar paquetes de terceros: el proyecto utiliza solamente módulos de la biblioteca estándar de Python.</p>
+                <p>Comprueba tu versión con:</p>
+                <pre><code>python --version</code></pre>
+            </section>
+
+            <section>
+                <h3>Ejecución rápida del proyecto original</h3>
+                <p>Abre PowerShell en la carpeta del proyecto y ejecuta:</p>
+                <pre><code>python over_main_Cajas.py</code></pre>
+                <p>Se mostrará un menú parecido al siguiente:</p>
+                <pre><code>a. Base Recursiva
+    a.1. Ver Base Recursiva
+b. Sobre Valores
+    b.1. Inicia Values
+    b.2. obtener Value
+    b.3. Obtener Datos Recursivos
+    b.4. Actualiza Valor
+c. Impresion
+    c.1. PrinteX</code></pre>
+                <p>Escribe la ruta de la opción, por ejemplo <code>b.2</code>, y pulsa <kbd>Enter</kbd>.</p>
+                <div class="readme-table-wrap">
+                    <table>
+                        <thead><tr><th>Comando</th><th>Acción</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>&lt;&lt;&lt;</code></td><td>Salir</td></tr>
+                            <tr><td><code>?</code></td><td>Mostrar ayuda</td></tr>
+                            <tr><td><code>&lt;</code></td><td>Repetir el menú</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section>
+                <h3>Modelo de datos</h3>
+                <p>
+                    La estructura de entrada es una lista que puede contener otras listas. Sus elementos finales
+                    deben ser claves únicas con el formato <code>prefijo:identificador</code>.
+                </p>
+                <pre><code>lista_estructura = [
+    [["c:0", "c:x"], [["f:3", "f:A"], "c:4"], ["f:5", "f:9"]],
+    ["c:1", "c:6", "c:M"],
+    ["c:2", "c:7", "c:8"],
+]</code></pre>
+                <p>Los prefijos admitidos inicialmente son:</p>
+                <div class="readme-table-wrap">
+                    <table>
+                        <thead><tr><th>Prefijo</th><th>Uso conceptual</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>c</code></td><td>Caja o columna</td></tr>
+                            <tr><td><code>f</code></td><td>Fila</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>
+                    El identificador situado después de <code>:</code> puede ser numérico o alfanumérico. Todas las
+                    claves deben ser únicas.
+                </p>
+                <p>La clase conserva dos estructuras separadas:</p>
+                <ul>
+                    <li><code>listaEstructura</code>: dibujo original y referencia de las posiciones.</li>
+                    <li><code>listaValues</code>: copia profunda donde se almacenan los valores actuales.</li>
+                </ul>
+                <p>De esta forma, una clave continúa identificando la misma posición aunque su valor sea reemplazado.</p>
+            </section>
+
+            <section>
+                <h3>Uso como módulo</h3>
+                <p>La clase principal también se puede utilizar sin abrir el menú:</p>
+                <pre><code>from sobreForms.classCajasDraw import CajasDraw
+
+estructura = [
+    ["c:0", ["f:1", "f:2"]],
+    ["c:3"],
+]
+
+cajas = CajasDraw(listaEstructura=estructura)
+
+# Busca la ruta exacta de una clave dentro de la lista anidada.
+print(cajas.getPosicion_ByObj("f:2"))
+# [0, 1, 1]
+
+# Al comenzar, el valor coincide con la clave de la estructura.
+print(cajas.getValue("f:2"))
+# f:2
+
+# El valor cambia en listaValues, pero la estructura original se conserva.
+cajas.updtVal("f:2", 42)
+print(cajas.getValue("f:2"))
+# 42</code></pre>
+
+                <h4>Inicializar todos los valores</h4>
+                <pre><code>cajas.iniValues()
+
+print(cajas.getValue("c:0"))
+# None</code></pre>
+
+                <h4>Obtener el índice completo</h4>
+                <pre><code>datos = cajas.getData_RCSV(cajas.listaEstructura)
+
+for elemento in datos:
+    print(elemento)</code></pre>
+                <p>Cada registro tiene esta forma:</p>
+                <pre><code>{
+    "clave": [
+        nivel,
+        contador_del_recorrido,
+        ruta_completa,
+        primera_coordenada,
+        segunda_coordenada,
+        penultima_coordenada,
+        ultima_coordenada,
+        valor_actual
+    ]
+}</code></pre>
+                <p>Para mostrar estos registros como una tabla alineada:</p>
+                <pre><code>cajas.imprDiccDATA()</code></pre>
+            </section>
+
+            <section>
+                <h3>API principal</h3>
+                <div class="readme-table-wrap">
+                    <table>
+                        <thead><tr><th>Método</th><th>Descripción</th><th>Retorno</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>getPosicion_ByObj(clave)</code></td><td>Busca la ruta de índices de una clave.</td><td><code>list[int]</code> o <code>None</code></td></tr>
+                            <tr><td><code>getValue(clave)</code></td><td>Obtiene el valor actual asociado.</td><td>Cualquier valor o <code>None</code></td></tr>
+                            <tr><td><code>updtVal(clave, valor)</code></td><td>Actualiza el valor asociado a una clave.</td><td><code>True</code> o <code>False</code></td></tr>
+                            <tr><td><code>iniValues()</code></td><td>Inicializa todos los valores a <code>None</code>.</td><td><code>None</code></td></tr>
+                            <tr><td><code>get_VALStrcTK(byCopy=True)</code></td><td>Devuelve los valores; por defecto, como copia profunda.</td><td><code>list</code></td></tr>
+                            <tr><td><code>getFila(indice)</code></td><td>Devuelve una fila de primer nivel.</td><td>Elemento o <code>None</code></td></tr>
+                            <tr><td><code>getListaPlana_ByEstructura(lista)</code></td><td>Aplana una estructura anidada.</td><td><code>list</code></td></tr>
+                            <tr><td><code>getData_RCSV(item)</code></td><td>Genera los metadatos del recorrido recursivo.</td><td><code>list[dict]</code></td></tr>
+                            <tr><td><code>BaseRCSV(item)</code></td><td>Imprime el recorrido, nivel y posición.</td><td><code>None</code></td></tr>
+                            <tr><td><code>imprDiccDATA()</code></td><td>Imprime los metadatos en formato tabular.</td><td><code>None</code></td></tr>
+                            <tr><td><code>set_lst_valid_char(prefijo)</code></td><td>Añade un prefijo permitido.</td><td><code>list</code> o <code>None</code></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section>
+                <h3>Estructura del proyecto original</h3>
+                <pre><code>Cajas/
+├── over_main_Cajas.py
+├── classXindeX.py
+├── sobreForms/
+│   ├── __init__.py
+│   └── classCajasDraw.py
+└── README.md</code></pre>
+                <ul>
+                    <li><strong><code>over_main_Cajas.py</code></strong>: punto de entrada, estructura de ejemplo y conexión entre el menú y las operaciones.</li>
+                    <li><strong><code>classXindeX.py</code></strong>: sistema de menús jerárquicos para la terminal.</li>
+                    <li><strong><code>sobreForms/classCajasDraw.py</code></strong>: lógica de estructuras, recorridos, validaciones, valores y tablas de salida.</li>
+                    <li><strong><code>sobreForms/__init__.py</code></strong>: declara <code>sobreForms</code> como paquete de Python.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h3>Personalización</h3>
+                <p>Para usar otra disposición en el programa interactivo, modifica <code>listaEstructura</code> en <code>over_main_Cajas.py</code>:</p>
+                <pre><code>listaEstructura = [
+    ["c:0", "c:1", "c:2"],
+    ["c:3", ["f:4", "f:5"]],
+]</code></pre>
+                <p>
+                    Los prefijos permitidos se encuentran en <code>self.lst_valid_char</code>, dentro de
+                    <code>CajasDraw</code>. Si necesitas admitir otro, añádelo a esa configuración antes de crear
+                    una estructura que lo utilice.
+                </p>
+            </section>
+
+            <section>
+                <h3>A partir de aquí</h3>
+                <p>
+                    Los siguientes ejemplos no son funcionalidades adicionales ya incluidas en el proyecto. Son
+                    tres usos concretos que se pueden construir con la clase actual porque <code>CajasDraw</code>
+                    permite representar posiciones anidadas, localizar cada clave y asociarle un valor modificable.
+                </p>
+
+                <h4>Inventario de un almacén</h4>
+                <p>
+                    Una lista anidada puede representar zonas, estanterías y huecos de un almacén. La clave
+                    identifica una ubicación física y <code>listaValues</code> guarda el producto que contiene.
+                </p>
+                <pre><code>almacen = [
+    ["c:A-01", ["f:A-01-1", "f:A-01-2"]],
+    ["c:B-01", ["f:B-01-1", "f:B-01-2"]],
+]
+
+inventario = CajasDraw(almacen)
+inventario.updtVal("f:A-01-1", {"producto": "Tornillos", "cantidad": 250})
+inventario.updtVal("f:B-01-2", {"producto": "Tuercas", "cantidad": 120})
+
+print(inventario.getValue("f:A-01-1"))
+# {'producto': 'Tornillos', 'cantidad': 250}
+
+print(inventario.getPosicion_ByObj("f:B-01-2"))
+# [1, 1, 1]</code></pre>
+                <p>
+                    Este uso resulta útil cuando la distribución del almacén es fija, pero el contenido de cada
+                    hueco cambia. Para convertirlo en una aplicación completa todavía habría que añadir persistencia.
+                </p>
+
+                <h4>Estado de un formulario o una cuadrícula</h4>
+                <p>
+                    Las claves también pueden identificar campos agrupados por secciones. Cada campo mantiene su
+                    posición, mientras que su respuesta se actualiza de forma independiente.
+                </p>
+                <pre><code>formulario = [
+    ["c:datos-personales", ["f:nombre", "f:correo"]],
+    ["c:preferencias", ["f:idioma", "f:notificaciones"]],
+]
+
+respuestas = CajasDraw(formulario)
+respuestas.iniValues()
+respuestas.updtVal("f:nombre", "Ana")
+respuestas.updtVal("f:correo", "ana@example.com")
+respuestas.updtVal("f:idioma", "es")
+respuestas.updtVal("f:notificaciones", True)
+
+print(respuestas.getValue("f:idioma"))
+# es</code></pre>
+                <p>
+                    La separación entre <code>listaEstructura</code> y <code>listaValues</code> permite conservar el
+                    esquema del formulario y trabajar con sus respuestas.
+                </p>
+
+                <h4>Seguimiento de una lista de comprobación</h4>
+                <p>
+                    Una estructura jerárquica puede agrupar comprobaciones por fases. El valor de cada tarea puede
+                    ser un diccionario con su estado, responsable u observaciones.
+                </p>
+                <pre><code>plan_pruebas = [
+    ["c:instalacion", ["f:dependencias", "f:configuracion"]],
+    ["c:ejecucion", ["f:prueba-unitaria", "f:prueba-manual"]],
+]
+
+seguimiento = CajasDraw(plan_pruebas)
+seguimiento.iniValues()
+seguimiento.updtVal(
+    "f:dependencias",
+    {"estado": "completada", "responsable": "Ana"},
+)
+seguimiento.updtVal(
+    "f:prueba-manual",
+    {"estado": "pendiente", "responsable": "Luis"},
+)
+
+print(seguimiento.getValue("f:prueba-manual"))
+# {'estado': 'pendiente', 'responsable': 'Luis'}</code></pre>
+                <p>
+                    Este modelo permite consultar una comprobación concreta o imprimir una vista general con
+                    <code>imprDiccDATA()</code>.
+                </p>
+            </section>
+
+            <section>
+                <h3>Validación y comprobaciones</h3>
+                <p>Puedes comprobar la sintaxis de todo el proyecto original con:</p>
+                <pre><code>python -m compileall -q over_main_Cajas.py classXindeX.py sobreForms</code></pre>
+                <p>Durante la creación de <code>CajasDraw</code>, la aplicación rechaza:</p>
+                <ul>
+                    <li>claves duplicadas;</li>
+                    <li>claves cuyo prefijo no sea <code>c</code> o <code>f</code>;</li>
+                    <li>elementos que no respeten el formato esperado por la validación.</li>
+                </ul>
+                <p>Cuando la estructura es válida, la terminal muestra:</p>
+                <pre><code>Estructura Registrada :)</code></pre>
+            </section>
+
+            <section>
+                <h3>Consideraciones actuales</h3>
+                <ul>
+                    <li>Los cambios se mantienen en memoria: al cerrar el programa no se guardan en un archivo o base de datos.</li>
+                    <li>El proyecto original proporciona una interfaz de terminal.</li>
+                    <li><code>Familia</code>, incluida en <code>classCajasDraw.py</code>, es una ampliación en desarrollo.</li>
+                    <li>Para finalizar el menú debe utilizarse <code>&lt;&lt;&lt;</code>; <kbd>Ctrl</kbd> + <kbd>C</kbd> también interrumpe el proceso desde la terminal original.</li>
+                </ul>
+            </section>
+
+            <footer class="readme__footer">
+                <p>Hecho con Python y recursividad para explorar estructuras complejas de una forma sencilla.</p>
+                <a href="https://github.com/deividqh/Cajas/blob/main/README.md" target="_blank" rel="noopener">
+                    Ver README original en GitHub
+                </a>
+            </footer>
+        </article>
     </main>
 
     <noscript>Esta demostración necesita JavaScript para cargar Python en el navegador.</noscript>

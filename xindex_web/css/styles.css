@@ -53,7 +53,15 @@ h2 {
     font-size: clamp(1.15rem, 3vw, 1.55rem);
 }
 
-.project-summary { max-width: 800px; margin: 1.5rem 0 1rem; color: var(--muted); }
+.project-summary {
+    max-width: 900px;
+    margin: 1.5rem 0 .75rem;
+    color: var(--ink);
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    font-weight: 500;
+}
+.project-description { max-width: 900px; margin-bottom: 1rem; color: var(--muted); }
+.project-description code { color: var(--ink); }
 .project-links { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; font-size: .9rem; }
 .project-links a:hover { color: var(--accent); }
 
@@ -317,14 +325,57 @@ h2 {
 .button-secondary { background: transparent; }
 .button-primary { background: var(--accent); }
 
-.browser-note {
-    max-width: 800px;
-    margin-top: 2.5rem;
-    padding-left: 1rem;
-    border-left: 3px solid var(--accent);
+.readme {
+    margin-top: clamp(3.5rem, 8vw, 7rem);
+    padding: clamp(1.25rem, 4vw, 3rem);
+    border: 1px solid #d5d3ca;
+    background: rgba(255, 255, 255, .62);
+    box-shadow: 12px 12px 0 rgba(41, 43, 43, .06);
 }
-.browser-note strong { display: block; margin-bottom: .35rem; }
-.browser-note p { margin-bottom: 0; color: var(--muted); font-size: .9rem; }
+.readme__header {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #d5d3ca;
+}
+.readme__header h2 {
+    margin-bottom: .75rem;
+    color: var(--ink);
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    letter-spacing: -.05em;
+}
+.readme__header p:last-child { max-width: 850px; margin-bottom: 0; color: var(--muted); }
+.readme section { padding: clamp(1.5rem, 4vw, 2.5rem) 0; border-bottom: 1px solid #d5d3ca; }
+.readme h3 { margin: 0 0 1rem; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.25; }
+.readme h4 { margin: 2rem 0 .75rem; font-size: 1.1rem; }
+.readme p, .readme li { max-width: 920px; }
+.readme ul { margin: 0; padding-left: 1.4rem; }
+.readme li + li { margin-top: .35rem; }
+.readme code, .readme kbd {
+    padding: .08rem .3rem;
+    border: 1px solid #d5d3ca;
+    color: #762f1e;
+    background: #fff;
+    font: inherit;
+    font-size: .92em;
+}
+.readme pre {
+    max-width: 100%;
+    margin: 1rem 0 1.5rem;
+    padding: 1rem;
+    overflow-x: auto;
+    border: 1px solid var(--terminal-line);
+    color: var(--terminal-text);
+    background: var(--terminal);
+    font: 400 .9rem/1.55 var(--font);
+    tab-size: 4;
+}
+.readme pre code { padding: 0; border: 0; color: inherit; background: transparent; font-size: inherit; }
+.readme-table-wrap { max-width: 100%; margin: 1rem 0 1.5rem; overflow-x: auto; }
+.readme table { width: 100%; min-width: 560px; border-collapse: collapse; background: #fff; }
+.readme th, .readme td { padding: .75rem; border: 1px solid #d5d3ca; text-align: left; vertical-align: top; }
+.readme th { color: var(--ink); background: #eceae2; }
+.readme__footer { padding-top: 1.5rem; }
+.readme__footer p { color: var(--muted); }
+.readme__footer a:hover { color: var(--accent); }
 
 @media (max-width: 620px) {
     .terminal-bar { align-items: flex-start; }
@@ -353,6 +404,8 @@ h2 {
     .action-form__footer button { flex: 1; }
     .action-form__alert,
     .discard-confirm { margin-right: 1rem; margin-left: 1rem; }
+    .readme { padding: 1rem; }
+    .readme table { min-width: 480px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

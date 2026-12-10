@@ -1,24 +1,14 @@
-CONOCER LA ESTRUCTURA
-    Ver estructura de ejemplo ► ver_estructura_ejemplo
+EMPEZAR AQUI
+    Conocer la Estructura de Ejemplo ► ver_estructura_ejemplo
     Ver resumen ► ver_resumen_estructura
-    Ver claves planas ► ver_claves_planas
-    Ver indice clave-posicion ► ver_indice_clave_posicion
-    Ver valores actuales ► ver_valores_actuales
-    Ver estado completo del objeto ► ver_estado_completo
 CONSULTAR LA ESTRUCTURA
     Obtener fila ► obtener_fila
     Buscar posicion de una clave ► buscar_posicion
-    Obtener item por posicion ► obtener_item_por_posicion
     Obtener valor por clave ► obtener_valor_por_clave
     Obtener valor por indice ► obtener_valor_por_indice
+    Obtener Lista de valores ► ver_valores_actuales
 MODIFICAR LOS VALORES
     Actualizar un valor ► actualizar_valor
     Inicializar valores a None ► iniciar_valores_caja
-    Restaurar valores originales ► restaurar_valores_originales
-    Ver valores actuales ► ver_valores_actuales
 RECORRIDOS E IMPRESION
-    Ver base recursiva ► ver_base_recursiva
-    Ver datos recursivos ► obtener_datos_recursivos
     Imprimir tabla de datos ► imprimir_tabla_datos
-PRUEBAS COMPLETAS
-    Ejecutar prueba completa automatica ► ejecutar_pruebas_completas
